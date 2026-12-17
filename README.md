@@ -6,7 +6,7 @@
 
 - 版本：`v1.0.0`
 - 线上地址：https://shenpu-atlas-k8m2.ornatedisco5.chatgpt.site/
-- 此标签对应首个 GitHub 代码快照；后续更新通过新提交和版本标签保存。
+- 首个代码快照已提交至 GitHub `main`，版本号为 `v1.0.0`；后续更新保留 Git 提交历史。
 
 ## 功能
 
