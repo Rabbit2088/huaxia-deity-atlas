@@ -39,4 +39,4 @@ python3 -m http.server 8000
 
 ## GitHub Pages
 
-网站文件目前保存在 `dist/`。GitHub Pages 从分支直接发布时，只支持仓库根目录或 `/docs` 文件夹；要发布本项目的 `dist/`，需要配置 GitHub Actions 工作流将该目录作为 Pages artifact 部署。当前仓库尚未配置 Pages 工作流，原 ChatGPT Sites 仍是线上站点。
+网站文件目前保存在 `dist/`。仓库已提供 `.github/workflows/deploy-pages.yml`：在 GitHub 仓库 Settings → Pages 将 Source 设为 `GitHub Actions`，再到 Actions 手动运行 `Deploy GitHub Pages` 工作流，即可将 `dist/` 发布到 `https://rabbit2088.github.io/huaxia-deity-atlas/`。该工作流当前为手动触发；原 ChatGPT Sites 仍是独立的线上站点。
