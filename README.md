@@ -39,4 +39,4 @@ python3 -m http.server 8000
 
 ## GitHub Pages
 
-创建仓库后，将 Pages 的发布源设为 `main` 分支的 `/dist` 文件夹，即可用 GitHub Pages 发布静态页面。此设置只负责托管静态文件；原 ChatGPT Sites 站点仍由其自身托管配置管理。
+网站文件目前保存在 `dist/`。GitHub Pages 从分支直接发布时，只支持仓库根目录或 `/docs` 文件夹；要发布本项目的 `dist/`，需要配置 GitHub Actions 工作流将该目录作为 Pages artifact 部署。当前仓库尚未配置 Pages 工作流，原 ChatGPT Sites 仍是线上站点。
