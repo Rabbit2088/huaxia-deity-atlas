@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183a32">
+  <meta name="description" content="华夏神祇图志：按传统梳理汉地神祇关系，查阅文献出处，区分历史记载、宗教传统、地方信仰与文学版本。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>华夏神祇图志 · 神祇关系与源流</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至内容</a>
+  <header class="site-header">
+    <a class="brand" href="#relations" aria-label="华夏神祇图志首页"><span class="brand-seal">神</span><span class="brand-name">神祇图志</span><span class="brand-sub">汉地信仰与源流</span></a>
+    <nav class="primary-nav" aria-label="主导航">
+      <a href="#relations" data-page="relations" class="active">关系图谱</a>
+      <a href="#sources" data-page="sources">史料出处</a>
+      <a href="#stories" data-page="stories">传说与版本</a>
+      <a href="#catalog" data-page="catalog">人物索引</a>
+    </nav>
+    <button class="header-save" id="favorites-nav" aria-label="查看我的收藏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>我的收藏</span><span id="favorite-count">0</span></button>
+  </header>
+  <main id="main">
+    <section id="catalog-page" class="page" aria-label="人物索引" hidden>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-art" role="img" aria-label="青绿山水间的云海、仙山与天宫，艺术想象插画"></div>
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <div class="eyebrow light"><span></span> 人物档案索引</div>
+          <h1 id="hero-title">先查出处，<br>再看传说。</h1>
+          <p>按姓名、传统与职能查找人物。<br>档案分别整理文献记载、宗教传统、地方信俗与文学版本。</p>
+          <div class="hero-actions"><a class="button vermilion" href="#relations">查看关系图谱 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1zM12 6v14"/></svg></a><a href="#sources" class="hero-text-link">查看资料出处</a></div>
+          <div class="hero-foot"><span>文献记载</span><i></i><span>信仰传统</span><i></i><span>传说版本</span></div>
+        </div>
+        <span class="hero-vertical" aria-hidden="true">山海有灵 · 万物有神</span>
+        <span class="hero-stamp" aria-hidden="true">观古<br>知今</span>
+      </section>
+      <div class="intro-strip"><span class="little-cloud" aria-hidden="true">☁</span><p>神话没有唯一的家谱。<span>分清传统，才看得清神仙之间的关系。</span></p><a href="#sources">读图指南</a></div>
+      <section class="collection" id="collection" aria-labelledby="collection-title">
+        <div class="section-heading"><div><div class="eyebrow">PERSON INDEX</div><h2 id="collection-title">人物索引<span class="heading-seal" aria-hidden="true">查阅</span></h2></div><label class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="search" type="search" placeholder="按姓名、别名、传统或来源查找…" autocomplete="off" aria-label="按人物姓名、别名、传统或来源搜索"><span aria-hidden="true">查</span></label></div>
+        <div id="system-tabs" class="system-tabs" aria-label="按宗教归属与源流筛选"></div>
+        <div class="filter-row"><div class="domain-filters" aria-label="按神职主题筛选"><span>神职主题</span><button data-domain="" class="active">不限</button><button data-domain="护佑平安">护佑平安</button><button data-domain="山川自然">山川自然</button><button data-domain="智慧教化">智慧教化</button><button data-domain="财禄姻缘">财禄姻缘</button></div><div class="result-count" id="result-count" aria-live="polite"></div></div>
+        <div class="active-filter-note" id="active-filter-note" hidden></div>
+        <div class="god-grid" id="god-grid"></div>
+        <div id="empty-state" class="empty-state" hidden><span class="empty-character">寻</span><h3>这卷神谱中，暂未寻到</h3><p>试试姓名、法器或神职，也可以清除条件重新探索。</p><button class="button outline" id="reset-filters">清除筛选</button></div>
+        <div class="load-more-wrap"><button id="load-more" class="button outline">再翻一页 <span id="remaining-count"></span></button><p id="collection-end">画像为当代艺术演绎，人物信息按文献与传统分别整理。</p></div>
+      </section>
+      <section class="discovery-banner"><div><div class="eyebrow light">FOLLOW THE CONNECTIONS</div><h2>从人物关系查找<br>不同传统的脉络。</h2><p>关系按体系和来源分开展示。<br>点击人物可查看档案与出处。</p><a href="#relations" class="button cream">查看关系图谱</a></div><div class="mini-constellation" aria-hidden="true"><div class="constellation-ring ring-one"></div><div class="constellation-ring ring-two"></div><div class="constellation-center">道</div><span class="star s-one">元始</span><span class="star s-two">灵宝</span><span class="star s-three">道德</span><span class="star s-four">三清</span><span class="star s-five">玉皇</span></div></section>
+    </section>
+    <section id="relations-page" class="page secondary-page active" aria-labelledby="relations-title">
+      <div class="section-heading secondary-heading"><div><div class="eyebrow">RELATIONSHIP EXPLORER</div><h1 id="relations-title">神祇关系图谱</h1><p class="page-intro">先选传统，再查看体系分组或人物关系。图中的同列、亲属、师徒、文本联系与主题关联含义不同；关系说明和依据请一并阅读。</p><a class="relation-catalog-link" href="#catalog" data-page="catalog">按姓名查人物档案</a></div><span class="large-seal" aria-hidden="true">谱</span></div>
+      <div class="relation-tabs" id="relation-tabs" aria-label="选择宗教体系或源流视图"></div>
+      <div class="map-controls"><div class="map-view-switch" aria-label="图谱展示方式"><button data-map-mode="categories" aria-pressed="true" class="active">体系结构</button><button data-map-mode="connections" aria-pressed="false">人物关系</button></div><label class="focus-control">关系中心<span class="select-shell"><select id="focus-person" aria-label="选择关系图中心人物"></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="m4 6 4 4 4-4"/></svg></span></label></div>
+      <div class="map-layout"><div class="map-canvas" id="map-canvas"></div><aside class="map-guide"><div class="eyebrow">HOW TO READ</div><h2 id="map-guide-title"></h2><p id="map-description"></p><div class="guide-rule"></div><h3>关系类型</h3><p>体系分组呈现某一传统中的结构或来源分类。人物关系呈现档案录入的亲属、师徒、文本与奉祀联系。虚线表示主题关联或层次差异。关系图不构成跨传统的统一神谱。</p><div class="map-legend"><span><i class="line-solid"></i>文本或信仰材料记载的关系</span><span><i class="line-dash"></i>主题联系、同列或层次差异</span></div><h3>所据资料</h3><p>以下资料用于说明本视图涉及的传统。具体人物关系请对照边上的文字说明和人物档案。</p><div id="map-sources" class="source-links"></div></aside></div>
+    </section>
+    <section id="sources-page" class="page secondary-page" aria-labelledby="sources-title" hidden>
+      <div class="section-heading secondary-heading"><div><div class="eyebrow">SOURCES & EVIDENCE</div><h1 id="sources-title">史料与出处</h1><p class="page-intro">查找人物档案所据的古籍、宗教文献、学术研究、机构资料与图像来源。资料类型不同，能支持的说法也不同。</p></div><span class="large-seal" aria-hidden="true">源</span></div>
+      <div class="reading-guide"><h2>先分清这三件事</h2><div class="guide-columns"><article><span class="guide-symbol">神</span><h3>传统与传统之间</h3><p>上古神话、道教、佛教和民间信俗会相互影响，但没有一张跨越所有时代的统一神仙家谱。</p></article><article><span class="guide-symbol">书</span><h3>故事与史实之间</h3><p>《西游记》《封神演义》有各自的人物设定。神迹以传说介绍，历史人物与文学形象分别叙述。</p></article><article><span class="guide-symbol">像</span><h3>画像与文物之间</h3><p>本站画像为 AI 辅助创作的当代想象插画，借鉴传统绘画元素，并非历史文物或某一尊造像的复制。</p></article></div><h2 class="term-guide-title">“神”和“仙”怎么分？</h2><div class="guide-columns term-guide-columns"><article><span class="guide-symbol">神</span><h3>看神格与职司</h3><p>“神”常指受祭祀、被纳入神系或承担特定职司的存在，如城隍、雷神。不同传统对神的来源和位阶各有说法。</p></article><article><span class="guide-symbol">仙</span><h3>看修炼与得道叙事</h3><p>“仙”常指修炼得道、超脱凡俗的存在。道教人物也可能在后世受封、进入神系，因此“神”和“仙”不是互斥的两类。</p></article><article><span class="guide-symbol">谱</span><h3>按具体传统判断</h3><p>古籍、道教科仪、地方信俗和小说用词不完全相同。图鉴按来源标注人物，不把这组常见区别当作所有时代通用的硬性分类。</p></article></div></div>
+      <div class="source-section-title"><h2>循着典籍，继续探索</h2><p>卡片通向原文或机构介绍；各人物档案也附有相关依据。</p></div><div id="source-grid" class="source-grid"></div>
+      <div class="editorial-note"><h3>关于这卷图志</h3><p>本站持续扩充多传统神祇条目。新增条目会标注所属体系、地域线索和资料状态；尚未核实的层级与画像会明确标示待补，不把不同传统强行排成统一总榜。</p></div>
+    </section>
+    <section id="stories-page" class="page secondary-page" aria-labelledby="stories-title" hidden>
+      <div class="section-heading secondary-heading"><div><div class="eyebrow">TRADITIONS & VERSIONS</div><h1 id="stories-title">传说与版本</h1><p class="page-intro">按文献、宗教传统、地方信俗与文学作品分层阅读神祇故事。不同版本并列记录，不拼成一份假定一致的生平。</p></div><span class="large-seal" aria-hidden="true">异</span></div>
+      <div class="story-note"><strong>读故事的线索</strong><p>“道经记载”说明某部经典或科仪如何叙述；“地方传说”记录地域信仰；“小说形象”属于文学塑造。不同版本可以并存，不能据此推成一条全国统一的神谱。</p></div>
+      <div class="special-stories">
+        <article class="special-story"><div class="story-index">01 <span>疫神 · 财神 · 护法</span></div><h2>赵公明：从行瘟鬼王到玄坛财神</h2><p>早期道教文献把赵公明列在行瘟鬼王之中；后世道教神谱又讲他修道受封、统领神霄，并将他纳入护法元帅之列。明代以后，赵公明的财神形象广泛流传。不同身份来自不同时期的信仰叠层，不应把“财神”当作他的唯一或最早来历。</p><div class="story-tags"><span>早期道经</span><span>后世神谱</span><span>民间财神信仰</span></div><a href="https://taoist.org.cn/getDjzsById.do?id=78" target="_blank" rel="noopener">中国道教协会：护法四帅与赵元帅</a><a href="https://szzy.7lue.cn/read/2f24206215b94a556a51cbfcf1aaced6/f87b6e8be1d1702c11dccb5b47918d36.md" target="_blank" rel="noopener">《中国道教》：瘟神文献脉络</a></article>
+        <article class="special-story"><div class="story-index">02 <span>地方庙神 · 纠察护法</span></div><h2>王灵官：曾经被收伏的庙神</h2><p>道教协会资料记王灵官本名王善，曾为术士，后来从萨守坚学习符法，死后受封并掌纠察之职。另一种明清传说讲他原是吞食童男童女的庙神，被萨真人焚炼后仍心怀不服，便奉命暗察萨真人十二年；因始终找不到过失，最后折服并誓愿护法。故事把惩戒、考察与归顺写成了神格转变。</p><div class="story-tags"><span>道教协会所载行略</span><span>明清传说另本</span></div><a href="https://taoist.org.cn/getDjzsById.do?id=78" target="_blank" rel="noopener">中国道教协会：护法四帅（含王灵官行略）</a></article>
+        <article class="special-story"><div class="story-index">03 <span>玄鸟神话 · 兵法女仙</span></div><h2>九天玄女：从玄鸟母题到黄帝之师</h2><p>道教协会的介绍将九天玄女的早期形象联系到玄鸟与商族始祖神话；隋以前的兵法传说中，她已成为助黄帝战胜蚩尤、传授兵法的女神。后来她又进入道教女仙谱系。这里呈现的是古代神话母题逐步仙化、叠加的过程，不等于玄女最初就有一套固定的道教官阶。</p><div class="story-tags"><span>上古神话母题</span><span>兵法传说</span><span>道教女仙</span></div><a href="https://taoist.org.cn/getDjzsById.do?id=168" target="_blank" rel="noopener">中国道教协会：九天玄女</a></article>
+        <article class="special-story"><div class="story-index">04 <span>地方瘟神 · 雷部元帅</span></div><h2>温琼：地方驱瘟信仰进入护法神系</h2><p>温琼（温元帅）在浙江一带有地方庙祀与驱瘟传说，后来也见于道教雷部和护法神将名录。道教协会资料所列护法元帅版本并不只有一种，温琼有时与马灵耀、赵公明、关羽并列。看他的故事，最有意义的是观察地方奉祀与道教法术、科仪相互吸收的轨迹。</p><div class="story-tags"><span>地方信仰</span><span>雷部神将</span><span>名录有异</span></div><a href="https://taoist.org.cn/getDjzsById.do?id=78" target="_blank" rel="noopener">中国道教协会：护法四帅（含温琼）</a><a href="https://www.jdaos.org/journal/jdaos/jdaos-22-0/pdf/jdaos-22-0-133.pdf" target="_blank" rel="noopener">学术论文：温忠靖王信仰与王灵官</a></article>
+        <article class="special-story"><div class="story-index">05 <span>山中妖王 · 真武部将</span></div><h2>周广泽：被真武收伏的“风轮元帅”</h2><p>道教协会资料引《北游记》称，周广泽原是斗隔山中的妖王，后来被真武收伏，玉帝封为风轮周元帅，随真武行道。这个故事把原本危险、扰人的山中异类改写为天界秩序的执行者，是“收伏后编入神将队伍”这一类神话叙事的鲜明例子。</p><div class="story-tags"><span>《北游记》传说</span><span>真武部将</span></div><a href="https://taoist.org.cn/getDjzsById.do?id=78" target="_blank" rel="noopener">中国道教协会：护法四帅（引《北游记》）</a></article>
+        <article class="special-story"><div class="story-index">06 <span>雷神尊号 · 三种来历</span></div><h2>雷声普化天尊：经书、星占与小说各有版本</h2><p>道教协会资料并列三种常见说法：道教经书中的玉清真王化生说；把黄帝与雷精、雷雨星象相联系的说法；以及《封神演义》把闻仲封为雷声普化天尊的文学说法。其中经书所载玉清真王说更接近道教神学体系；小说版本影响很大，但不能反过来代替道经源流。</p><div class="story-tags"><span>道经神学</span><span>星占传统</span><span>《封神演义》</span></div><a href="https://taoist.org.cn/getDjzsById.do?id=68" target="_blank" rel="noopener">中国道教协会：雷部与普化天尊来历</a></article>
+      </div>
+      <div class="editorial-note"><h3>版本说明</h3><p>同一神祇可能同时有道经、宫观、地方庙祀和小说传说。本站按来源分层介绍；故事的流传与影响属于信仰史、文学史和民俗史内容，不作为超自然事件的历史证明。</p></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="#catalog"><span class="brand-seal">神</span><span class="brand-name">神祇图志</span></a><p>看神仙，也看千百年来的人间愿望。</p><a href="#sources">文献与图像说明</a><span class="footer-english">A CHINESE MYTHOLOGY ATLAS</span></footer>
+  <dialog id="god-dialog" aria-labelledby="detail-name"><div class="dialog-shell"><button id="close-dialog" class="icon-button dialog-close" aria-label="关闭人物档案"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="detail-visual"><div id="detail-portrait" class="portrait" role="img"></div><div class="detail-art-caption"><span id="detail-art-caption-text">当代想象插画 · 非历史文物</span><a id="detail-art-credit" hidden target="_blank" rel="noopener noreferrer"></a></div></div><div class="detail-content"><div class="detail-kicker"><span id="detail-system"></span><span id="detail-period"></span></div><h2 id="detail-name"></h2><p class="detail-alias" id="detail-alias"></p><p id="detail-lead" class="detail-lead"></p><div class="detail-facts" id="detail-facts"></div><div class="detail-tabs" role="tablist" aria-label="人物档案内容"><button role="tab" aria-selected="true" data-detail-tab="origin" id="tab-origin" aria-controls="detail-panel">来源与历史</button><button role="tab" aria-selected="false" data-detail-tab="role" id="tab-role" aria-controls="detail-panel" tabindex="-1">神职 / 管什么</button><button role="tab" aria-selected="false" data-detail-tab="relations" id="tab-relations" aria-controls="detail-panel" tabindex="-1">人物关系</button><button role="tab" aria-selected="false" data-detail-tab="sources" id="tab-sources" aria-controls="detail-panel" tabindex="-1">文献依据</button></div><div id="detail-panel" role="tabpanel" aria-labelledby="tab-origin" tabindex="0"></div><div class="detail-bottom"><button id="detail-favorite" class="button outline"></button><button id="random-god" class="text-button">再识一位神仙</button></div></div></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script><script src="supplement.js"></script><script src="app.js"></script>
+</body>
+</html>
